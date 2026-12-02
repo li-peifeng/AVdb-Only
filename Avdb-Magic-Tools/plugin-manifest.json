@@ -1,10 +1,10 @@
 {
   "PluginId": "28abc939-6af7-44d1-99d3-7bc5e2d52610",
-  "Version": "2026.11.26.231",
+  "Version": "2026.12.2.232",
   "FileName": "Avdb.MagicTools.Plugin.dll",
   "DownloadUrl": "https://raw.githubusercontent.com/li-peifeng/AVdb-Only/refs/heads/main/Avdb-Magic-Tools/Avdb.MagicTools.Plugin.dll",
-  "Sha256": "98f1b4439824ddbae0446691145e9675f8aca022015f77338fd8acd54cd8039a",
+  "Sha256": "089b386aa489f9d45d66fffc517120f34f6ab10590427d3b19412c59728cce03",
   "MinimumEmbyVersion": "4.8.0.0",
-  "ReleaseNotes": "「使用 NGi 刮削」会把 Emby 已识别的 CD1、CD2 等分集一起提交为一条手动任务。整组提交需要使用支持分集提交的 NGi。",
-  "PublishedAt": "2026-11-26T14:56:07Z"
+  "ReleaseNotes": "修复 NGi 合并演员别名时部分影片仍保留旧署名的问题。支持此功能的 NGi 可按人物 ID 重试，保留其他演员和角色署名。",
+  "PublishedAt": "2026-12-02T18:24:18Z"
 }

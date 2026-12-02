@@ -1,6 +1,6 @@
 # Avdb Magic Tools
 
-插件版本：`2026.11.26.231` · 最低 Emby 版本：`4.8.0.0`
+插件版本：`2026.12.2.232` · 最低 Emby 版本：`4.8.0.0`
 
 [更新日志](CHANGELOG.md) · [AVDB Wiki](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件) · [公开下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools)
 
@@ -24,6 +24,10 @@
 设置页将 AVDB 服务地址和 API Key 单独放在最后的“AVDB”标签；依赖 AVDB 的“图片”
 以及“演员”标签会在各自底部说明所需配置。预告片隐藏选项已并入“主题 & UI”标签。
 地址和 API Key 只由 Emby 服务器使用，不会写入客户端脚本或图片地址。
+
+### NGi 演员别名合并
+
+`2026.12.2.232` 支持 NGi 按人物 ID 转移演员别名。需要使用包含此功能的 NGi 版本。在 NGi 的「重名演员管理」选择要保留的演员。若普通保存后整张演员表完全未变，NGi 会调用插件重试，核对影片原有署名后转移出演关联。其他人物、客串及各自角色会在写入后再次核对。插件更新后须重启 Emby。
 
 ### STRM 原片大小 API
 
