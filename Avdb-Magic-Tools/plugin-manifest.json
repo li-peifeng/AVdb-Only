@@ -1,10 +1,10 @@
 {
   "PluginId": "28abc939-6af7-44d1-99d3-7bc5e2d52610",
-  "Version": "2026.12.2.232",
+  "Version": "2026.12.3.233",
   "FileName": "Avdb.MagicTools.Plugin.dll",
   "DownloadUrl": "https://raw.githubusercontent.com/li-peifeng/AVdb-Only/refs/heads/main/Avdb-Magic-Tools/Avdb.MagicTools.Plugin.dll",
-  "Sha256": "089b386aa489f9d45d66fffc517120f34f6ab10590427d3b19412c59728cce03",
-  "MinimumEmbyVersion": "4.8.0.0",
-  "ReleaseNotes": "修复 NGi 合并演员别名时部分影片仍保留旧署名的问题。支持此功能的 NGi 可按人物 ID 重试，保留其他演员和角色署名。",
-  "PublishedAt": "2026-12-02T18:24:18Z"
+  "Sha256": "86cbb50e76f73cd5ba88571a244ce62ea987c0db04419bab662b7af2d68549bd",
+  "MinimumEmbyVersion": "4.8.11.0",
+  "ReleaseNotes": "STRM 支持截图补齐封面和生成进度条预览图。新增管理员深度删除，支持浏览原片目录并预览并确认待删除文件。修复设置保存后未生效和按钮变灰的问题。",
+  "PublishedAt": "2026-12-03T19:03:12Z"
 }

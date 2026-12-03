@@ -1,10 +1,10 @@
 # Avdb Magic Tools
 
-插件版本：`2026.12.2.232` · 最低 Emby 版本：`4.8.0.0`
+插件版本：`2026.12.3.233` · 最低 Emby 版本：`4.8.11.0`
 
 [更新日志](CHANGELOG.md) · [AVDB Wiki](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件) · [公开下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools)
 
-这是一个与 AVDB 配合使用的 Emby 插件，提供演员管理联动、影片 `extrafanart` 剧照、演员写真与头像来源、首页推荐和演员墙、JavDB 评分同步，以及 NGi 刮削菜单和 STRM 原片大小接口。插件独立安装和更新，不随 AVDB 应用 OTA 自动升级。
+这是一个与 AVDB 配合使用的 Emby 插件，提供演员管理联动、影片 `extrafanart` 剧照、演员写真与头像来源、首页推荐和演员墙、JavDB 评分同步，NGi 刮削菜单、STRM 原片大小接口、截图与预览图及深度删除。插件独立安装和更新，不随 AVDB 应用 OTA 自动升级。
 
 这是一个全新身份的插件：GUID 为 `28abc939-6af7-44d1-99d3-7bc5e2d52610`，程序集和 DLL
 均为 `Avdb.MagicTools.Plugin`，管理与业务 API 继续使用 `/Plugins/AvdbMagicTools/...`，
@@ -74,6 +74,20 @@ Magic Tools `2026.11.26.231` 起，Emby 已识别为同一影片的多个分集�
 提交成功表示进入队列；网络超时时请先检查 NGi 手动任务，避免重复提交。NGi 完成后，可在 Emby 刷新元数据以加载生成的 NFO 和图片；本功能不会自动轮询任务或刷新 Emby 媒体库。
 
 如果已关闭所有影片剧照、演员写真、首页推荐、演员墙、简介链接和预告片隐藏功能，服务器 Web 注入会被移除。当前版本仅开启 NGi 菜单不会单独恢复注入；可保留默认的“启用影片剧照”，保存后刷新 Emby Web，再使用 NGi 菜单。
+
+### STRM 截图和预览图
+
+在 **MagicTools → STRM** 独立开启「从 STRM 截图补齐封面」和「生成 STRM 进度条预览图」，保存后在 Emby 的 **计划任务** 中运行「STRM 截图和预览图」。两项默认关闭，任务默认手动运行。
+
+任务逐个处理媒体库中的 STRM 视频，支持 Emby 能访问的本地路径、HTTP 直链及 302 跳转。截图填入缺失的主图，预览图由 Emby 播放器在进度条上读取。预览图使用媒体库设置的间隔，未设置时每 10 秒一张。为使播放器能定位预览帧，任务会在 Emby 中补齐缺失的时长。已有主图和预览图会保留。任务完成后可在 Emby 日志查看成功和失败数量。
+
+### 深度删除
+
+在 **MagicTools → STRM** 开启「深度删除」，点击「浏览目录」从 Emby 服务器选择允许删除原片的目录。可以添加或移除多个目录，完成后点击「保存」。管理员打开单个视频的更多菜单，选择「深度删除」并检查清单，确认后才删除。
+
+支持指向本地或挂载盘原片的 STRM 和文件软链接。清单包括所选媒体库入口、目标原片和匹配的附属文件，例如同名 NFO、海报和字幕。任务只清理原片目录内已清空的子目录，配置的目录始终保留。HTTP 播放地址、越界路径、经过软链接的目录，以及确认期间发生变化的清单都会被拒绝。
+
+功能行为参考 honue 的 MediaInfoKeeper，并按 Magic Tools 的设置、Emby 接口和单 DLL 安装方式实现。播放器的 STRM 预览适配使用 MIT 许可的 Harmony，许可随插件嵌入。 [MediaInfoKeeper 源码](https://github.com/honue/MediaInfoKeeper/tree/3039369e2e875d8c8fd00b632a61cf28a80bcd82) · [Harmony 许可](https://github.com/pardeike/Harmony/blob/master/LICENSE)
 
 ### R18 图片补全计划任务
 
@@ -709,8 +723,8 @@ Strm Assistant，也不要让两个插件使用同一个程序集文件名。封
 `cover.webp`，它会嵌入插件 DLL；插件通过 Emby 的 `IHasThumbImage` 接口提供封面，
 由 Emby 内置的 `/Plugins/{id}/Thumb` 路由返回，不需要额外安装图片文件。
 
-当前发布版本使用公开的 Emby `4.8.11` 稳定 SDK、`.NET Standard 2.0` 编译，作为
-4.8+ 的兼容基线，兼容 Emby 4.8、4.9.5 及后续 4.10.x 服务器。接口同时接受 Emby
+当前发布版本使用公开的 Emby `4.8.11` 稳定 SDK、`.NET Standard 2.0` 编译，最低支持
+Emby `4.8.11.0`。接口同时接受 Emby
 的数字型 Item ID（例如 `5918`）和 Guid 型 Item ID；数字型 ID 会按 Emby 的
 `InternalId` 查找。不要使用 4.10 beta SDK 重新编译后直接发给旧版服务器，否则可能
 出现插件程序集已扫描但服务和路由没有注册的情况。正式安装前仍应先在备份或隔离库
