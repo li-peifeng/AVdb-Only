@@ -1,10 +1,10 @@
 {
   "PluginId": "28abc939-6af7-44d1-99d3-7bc5e2d52610",
-  "Version": "2026.12.3.233",
+  "Version": "2026.12.7.234",
   "FileName": "Avdb.MagicTools.Plugin.dll",
   "DownloadUrl": "https://raw.githubusercontent.com/li-peifeng/AVdb-Only/refs/heads/main/Avdb-Magic-Tools/Avdb.MagicTools.Plugin.dll",
-  "Sha256": "86cbb50e76f73cd5ba88571a244ce62ea987c0db04419bab662b7af2d68549bd",
+  "Sha256": "2f036144448026a582f785c3cca18760a723bd60787808479ad00441b9b26e65",
   "MinimumEmbyVersion": "4.8.11.0",
-  "ReleaseNotes": "STRM 支持截图补齐封面和生成进度条预览图。新增管理员深度删除，支持浏览原片目录并预览并确认待删除文件。修复设置保存后未生效和按钮变灰的问题。",
-  "PublishedAt": "2026-12-03T19:03:12Z"
+  "ReleaseNotes": "Emby Web 支持多选视频后批量发送到 NGi 刮削，并显示受理数量及未受理的原因。",
+  "PublishedAt": "2026-12-07T13:01:04Z"
 }
