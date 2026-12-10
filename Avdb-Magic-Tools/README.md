@@ -1,6 +1,6 @@
 # Avdb Magic Tools
 
-插件版本：`2026.12.7.234` · 最低 Emby 版本：`4.8.11.0`
+插件版本：`2026.12.10.235` · 最低 Emby 版本：`4.8.11.0`
 
 [更新日志](CHANGELOG.md) · [AVDB Wiki](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件) · [公开下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools)
 
@@ -76,6 +76,8 @@ Magic Tools `2026.12.7.234` 起，批量操作支持跨目录选择，逐项提�
 如果已关闭所有影片剧照、演员写真、首页推荐、演员墙、简介链接和预告片隐藏功能，服务器 Web 注入会被移除。当前版本仅开启 NGi 菜单不会单独恢复注入；可保留默认的“启用影片剧照”，保存后刷新 Emby Web，再使用 NGi 菜单。
 
 ### STRM 截图和预览图
+
+使用 Emby 4.9.5.0 时，升级至 Magic Tools `2026.12.10.235` 或更新版，重启 Emby 后即可重新运行此任务。
 
 在 **MagicTools → STRM** 独立开启「从 STRM 截图补齐封面」和「生成 STRM 进度条预览图」，保存后在 Emby 的 **计划任务** 中运行「STRM 截图和预览图」。两项默认关闭，任务默认手动运行。
 

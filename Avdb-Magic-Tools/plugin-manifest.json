@@ -1,10 +1,10 @@
 {
   "PluginId": "28abc939-6af7-44d1-99d3-7bc5e2d52610",
-  "Version": "2026.12.7.234",
+  "Version": "2026.12.10.235",
   "FileName": "Avdb.MagicTools.Plugin.dll",
   "DownloadUrl": "https://raw.githubusercontent.com/li-peifeng/AVdb-Only/refs/heads/main/Avdb-Magic-Tools/Avdb.MagicTools.Plugin.dll",
-  "Sha256": "2f036144448026a582f785c3cca18760a723bd60787808479ad00441b9b26e65",
+  "Sha256": "5b5a347278ffb005cf20d5ab20e970a9b675a849f2e5fdf87bc300278da26080",
   "MinimumEmbyVersion": "4.8.11.0",
-  "ReleaseNotes": "Emby Web 支持多选视频后批量发送到 NGi 刮削，并显示受理数量及未受理的原因。",
-  "PublishedAt": "2026-12-07T13:01:04Z"
+  "ReleaseNotes": "修复 Emby 4.9.5.0 中 STRM 任务无法从原片生成截图封面和进度条预览图的问题。",
+  "PublishedAt": "2026-12-10T15:27:53Z"
 }
