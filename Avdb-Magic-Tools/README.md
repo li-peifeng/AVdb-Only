@@ -1,6 +1,6 @@
 # Avdb Magic Tools
 
-插件版本：`2026.12.10.235` · 最低 Emby 版本：`4.8.11.0`
+插件版本：`2026.12.12.236` · 最低 Emby 版本：`4.8.11.0`
 
 [更新日志](CHANGELOG.md) · [AVDB Wiki](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件) · [公开下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools)
 
@@ -259,6 +259,10 @@ Core 还直接接入 Emby 的 `viewbeforehide`、`viewbeforeshow`、`viewhide`�
 已解码图片，避免隐藏 View 继续创建大图合成层。这套路径同时用于 Safari、Android WebView
 和 macOS WKWebView，不依赖 Android 原生返回键。各功能的延迟同步也先检查当前真实路由，
 演员墙和推荐图不会再因为列表页、设置页等无关 DOM 变化反复启动定时检查。
+
+打开包含大量影片的标签时，网页脚本会跳过海报加载、卡片样式和滚动页眉的变化，把同一批
+页面结构变化合并处理。标签和演员共用详情页，插件会在当前页面复用简介链接查询结果。
+预告片隐藏功能只在导航内容或相关路由变化时重新检查标签栏和侧栏。
 
 ### 影片剧照
 
