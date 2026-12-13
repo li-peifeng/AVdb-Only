@@ -89,10 +89,10 @@ for name in json.loads(os.environ['FAKE_ASSET_NAMES']):
                                     env=env, capture_output=True, text=True)
             return result, env_file.read_text() if env_file.exists() else ''
 
-    def names(self, sites=('sehuatang', 'X1080X', 'LTX', 'FTAV')):
+    def names(self, sites=('sehuatang', 'X1080X', 'LTX', 'LTXJAV')):
         return [f'30D_{site}_2026-10-28-08-00-24.zip' for site in sites]
 
-    def test_all_four_sites_including_ftav_are_exported_for_upload(self):
+    def test_all_four_sites_including_ltxjav_are_exported_for_upload(self):
         names = self.names()
         result, env = self.run_download(names)
         self.assertEqual(result.returncode, 0, result.stderr)

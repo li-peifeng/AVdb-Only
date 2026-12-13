@@ -101,7 +101,7 @@ jobs:
           declare -A websites=()
           for path in "${paths[@]}"; do
             name="$(basename "$path")"
-            if [[ ! "$name" =~ ^30D_(sehuatang|X1080X|LTX|FTAV)_[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}\.zip$ ]]; then
+            if [[ ! "$name" =~ ^30D_(sehuatang|X1080X|LTX|LTXJAV)_[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}\.zip$ ]]; then
               echo "Unexpected 30D asset name: $name" >&2
               exit 1
             fi
@@ -113,7 +113,7 @@ jobs:
             websites[$website]=1
           done
           [[ "${#websites[@]}" -eq 4 ]] || {
-            echo "The 30D release must contain sehuatang, X1080X, LTX and FTAV assets." >&2
+            echo "The 30D release must contain sehuatang, X1080X, LTX and LTXJAV assets." >&2
             exit 1
           }
 

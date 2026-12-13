@@ -51,7 +51,7 @@ Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站
 
 ## 文档与指南
 
-最新应用为 [OTA `20261204-1739`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261204-1739)。LTX 和 FT.A.V 同帖多链接可一次复制或下载，资源包中的 Telegram 原图会按需加载。应用内 OTA 需要 `20261118-0000` 或更新的基础镜像。[应用更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/更新日志)
+最新应用为 [OTA `20261204-1739`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261204-1739)。同帖多条资源链接可一次复制或下载，资源包中的 Telegram 原图会按需加载。应用内 OTA 需要 `20261118-0000` 或更新的基础镜像。[应用更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/更新日志)
 
 Emby 插件 Magic Tools `2026.12.12.236` 修复 Emby Web 打开影片较多的标签时页面可能长时间卡住的问题。插件支持在 Emby Web 多选视频后批量发送到 NGi 刮削。[插件下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) · [NGi 刮削联动](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#ngi-刮削联动) · [STRM 截图和预览图](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#strm-截图和预览图)
 
