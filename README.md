@@ -9,6 +9,34 @@
 
 Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站点采集 → 规则筛选 → 下载入库 → Emby 联动 → 消息通知 → 可视化管理」。
 
+**[Docker Hub 的 `leolitaly/avdb:latest`](https://hub.docker.com/r/leolitaly/avdb/tags) 已切换为 Go 正式版**，支持 Linux AMD64 和 ARM64，内置网页和程序启动器。正在使用 Python 版的用户请先阅读[迁移步骤](#从-python-版迁移)，再重建容器。
+
+## 新安装
+
+将 [docker-compose.yml](docker-compose.yml) 保存到独立目录，在该目录执行以下命令。
+
+```sh
+docker compose pull avdb
+docker compose up -d avdb
+```
+
+访问 `http://服务器地址:8000` 创建管理员。默认使用 SQLite，数据保存在 `./data`。如需 PostgreSQL，请先设置数据库密码，在 `./data/app.env` 配置 `DATABASE_URL`，并确认数据库已就绪。标准模板可用 `docker compose --profile postgres up -d postgres` 启动可选数据库。
+
+[全套模板](all-docker-compose.yml) 使用已有的 `avdb_net` 网络，包含 PostgreSQL、TRAWL 和 Redis。首次部署前请在项目的 `.env` 设置 `POSTGRES_PASSWORD`，然后执行 `docker compose -f all-docker-compose.yml up -d`。Avdb 数据目录为 `./avdb`，其中的 `app.env` 可用 `DATABASE_URL` 指定其他数据库。使用此模板时，将下文的 `docker compose` 换为 `docker compose -f all-docker-compose.yml`。
+
+## 从 Python 版迁移
+
+1. **先停旧服务，保留原容器。** 备份数据库、完整数据目录和密钥，保留 `app.env`、`.credential.key` 或原来的 `AVDB_CREDENTIAL_KEY`。旧示例中的 `sqlite:///./data/avdb.db` 是相对路径。请确认备份中有实际使用的数据库。若数据库在容器可写层，须先导出主库和配套日志，再删除或重建容器。
+2. 将备份恢复到独立目录，完整挂载到可写、可执行的 `/data`。SQLite 使用 `sqlite:////data/avdb.db`，建议额外预留约两倍原库大小的空间。**PostgreSQL 请先恢复到独立库**，在副本的 `app.env` 中将 `DATABASE_URL` 指向该库。向导会直接升级所连的库。核对 Compose 与容器环境变量，避免覆盖副本配置。
+3. 保留原端口、媒体挂载和时区，镜像改为 `leolitaly/avdb:latest`。正式版默认开启后台调度，建议先在副本的 `app.env` 写入 `AVDB_SCHEDULER_ENABLED=0`。执行 `docker compose pull avdb` 和 `docker compose up -d --no-deps avdb`，只重建 Avdb 服务。
+4. 用 `docker compose logs avdb` 查看本次启动的「Avdb Go 迁移确认码」，打开网页按向导操作。迁移完成后用原账号登录，核对资源、下载记录、订阅和任务，再恢复调度并重启。SQLite 迁移后使用 `/data/avdb-go/avdb.db`，以后请继续备份完整的 `/data`，包括原库、迁移记录和密钥。
+
+**回退到 Python 版**时，先停止 Go 服务并另存新数据，再用 `leolitaly/avdb:20261217-0921` 和迁移前的备份恢复旧实例。Go 版新增的数据不会自动同步回旧库。请勿同时运行两个实例操作同一数据库或账号会话。
+
+## 后续更新
+
+Docker 的 `latest` 用于安装和更新镜像。进入 Go 版后，可在「关于 → 系统更新」安装 [Avdb-OTA 的 `go-*` 签名包](https://github.com/li-peifeng/Avdb-OTA/releases)，程序与网页一起更新，无需挂载 Docker 套接字。Python 版的应用内更新无法切换到 Go 版。
+
 ## 核心特色
 
 ### 双站点采集引擎
@@ -16,6 +44,7 @@ Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站
 - 内置色花堂 / X1080X 采集任务。
 - 支持按游标智能增量与全量回填。
 - 支持版块过滤、并发控制、异常重试与采集后资源库导出。
+- 同帖多条资源链接可一次复制或下载，资源包中的 Telegram 原图会按需加载。
 
 ### 规则驱动自动下载
 
@@ -36,7 +65,7 @@ Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站
 
 ### 可观测任务调度
 
-- 基于 APScheduler 的 Cron 任务系统，支持新增、编辑、启停、立即执行与运行状态追踪。
+- 支持五字段 Cron 定时任务，可新增、编辑、启停、立即执行与追踪运行状态。
 - 支持资源库自动导出、在线更新检查与运行日志查看。
 
 ### 通知中心
@@ -51,8 +80,6 @@ Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站
 
 ## 文档与指南
 
-最新应用为 [OTA `20261204-1739`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261204-1739)。同帖多条资源链接可一次复制或下载，资源包中的 Telegram 原图会按需加载。应用内 OTA 需要 `20261118-0000` 或更新的基础镜像。[应用更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/更新日志)
-
 Emby 插件 Magic Tools `2026.12.12.236` 修复 Emby Web 打开影片较多的标签时页面可能长时间卡住的问题。插件支持在 Emby Web 多选视频后批量发送到 NGi 刮削。[插件下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) · [NGi 刮削联动](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#ngi-刮削联动) · [STRM 截图和预览图](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#strm-截图和预览图)
 
 详细配置、部署和维护文档均在 Wiki：
@@ -60,7 +87,7 @@ Emby 插件 Magic Tools `2026.12.12.236` 修复 Emby Web 打开影片较多的�
 | 文档 | 内容 |
 | --- | --- |
 | [Avdb 使用指南](https://github.com/li-peifeng/AVdb-Only/wiki) | 全部页面、功能说明与使用路径。 |
-| [安装与部署指南](https://github.com/li-peifeng/AVdb-Only/wiki/%E5%AE%89%E8%A3%85%E4%B8%8E%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97) | Docker Compose、容器作用、端口、数据卷与部署检查。 |
+| [安装与部署指南](https://github.com/li-peifeng/AVdb-Only/wiki/安装与部署) | Docker Compose、容器作用、端口、数据卷与部署检查。 |
 | [更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97) | 版本更新历史。 |
 
 **AVDB by LeoLi** · [Telegram：@avdb_chat](https://t.me/avdb_chat) ☕️ [爱发电](https://ifdian.net/a/leoavdb)

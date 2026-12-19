@@ -3,33 +3,27 @@ services:
     image: leolitaly/avdb:latest
     container_name: avdb
     restart: unless-stopped
+    stop_grace_period: 35s
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
     ports:
-      # 端口映射，保持默认即可
       - 8000:8000
     volumes:
-      # 数据目录映射，保持默认即可
+      # 首次从 Python 版迁移时挂载完整副本。Go 程序更新需要此目录可写、可执行。
       - ./data:/data
-      # 用于 MDC-NG 映射表覆盖后的容器重启。
-      - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      # 默认：SQLite（开箱即用）
-      - DATABASE_URL=${DATABASE_URL:-sqlite:////data/avdb.db}
-      # PostgreSQL 示例（如需切换，取消注释并填写）
-      # - DATABASE_URL=postgresql://avdb:change_me@postgres:5432/avdb
-      # - POSTGRES_HOST=postgres
-      # - POSTGRES_PORT=5432
-      # - POSTGRES_USER=avdb
-      # - POSTGRES_PASSWORD=change_me
-      # - POSTGRES_DB=avdb
-      # 以系统为准，下面是绿联的pgid和puid
-      - PGID=${PGID:-10}
-      - PUID=${PUID:-1000}
-      # 时区，中国改成 Asia/Shanghai
+      # 只传入显式设置的连接串。否则读取 ./data/app.env，未配置数据库时使用 /data/avdb.db。
+      - DATABASE_URL
+      # 如需先核对迁移后的自动任务，启动前取消下一行注释。
+      # - AVDB_SCHEDULER_ENABLED=0
+      # 中国时区可改为 Asia/Shanghai。
       - TZ=${TZ:-Europe/Rome}
     mem_limit: 4G
     networks:
       - avdb_net
 
+  # 可选数据库。启用 postgres profile 后，仍需在 ./data/app.env 中配置连接。
   postgres:
     image: postgres:16
     container_name: avdb-postgres
