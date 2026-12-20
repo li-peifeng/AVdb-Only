@@ -35,7 +35,9 @@ docker compose up -d avdb
 
 ## 后续更新
 
-Docker 的 `latest` 用于安装和更新镜像。进入 Go 版后，可在「关于 → 系统更新」安装 [Avdb-OTA 的 `go-*` 签名包](https://github.com/li-peifeng/Avdb-OTA/releases)，程序与网页一起更新，无需挂载 Docker 套接字。Python 版的应用内更新无法切换到 Go 版。
+**已使用旧版 Go 镜像的用户请先更新镜像。** 早于 `20261220-2039` 的 Go 版只检查预发布，无法在应用内收到这次正式版。请先备份，直接拉取 `leolitaly/avdb:latest`，沿用原数据卷和数据库连接[重建一次容器](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#用-docker-更新-go-镜像)。Python 版请先完整备份并[用副本迁移](#从-python-版迁移)，无法通过应用内更新切换到 Go。
+
+此后，在「关于程序 → 系统更新」可安装 [GitHub Latest 的 Go 正式版](https://github.com/li-peifeng/Avdb-OTA/releases/latest)，标签为 `go-YYYYMMDD-HHMM`。程序与内置网页一起更新，无需挂载 Docker 套接字。
 
 ## 核心特色
 
