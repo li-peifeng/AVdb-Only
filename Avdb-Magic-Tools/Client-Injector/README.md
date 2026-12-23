@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://peifeng.li"><img width="184" alt="AVDB logo" src="../../../public/logo.svg" /></a>
+  <a href="https://peifeng.li"><img width="184" alt="AVDB logo" src="../../public/logo.svg" /></a>
 </p>
 <p align="center">
   <a href="https://hub.docker.com/r/leolitaly/avdb"><img src="https://img.shields.io/docker/pulls/leolitaly/avdb?color=%2348BB78&logo=docker&label=pulls" alt="Docker pulls" /></a>
@@ -12,7 +12,9 @@ macOS 客户端或 Android APK，并完成副本制作、依赖检查、重新�
 
 [插件安装与配置](../README.md) · [插件更新日志](../CHANGELOG.md)
 
-本工具用于加载客户端中的插件网页功能。通过 Emby API 读取 Yori STRM 原片大小不需要客户端注入；直接访问 Emby 服务器自带的 Web 页面也由服务端插件处理注入。
+使用浏览器打开 Emby Web 时，服务端插件负责加载网页功能。通过 Emby API 读取 Yori STRM 原片大小也无需安装此工具。
+
+如果独立客户端里找不到「使用 Yori 刮削」，先在浏览器以管理员身份确认[插件版本和联动设置](../README.md#使用-yori-刮削)。浏览器已显示菜单、独立客户端仍未加载网页功能时，再检查客户端是否需要安装 Loader。
 
 脚本默认在当前用户目录创建：
 

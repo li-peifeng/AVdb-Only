@@ -39,12 +39,14 @@ docker compose up -d avdb
 
 此后，在「关于程序 → 系统更新」可安装 [GitHub Latest 的 Go 正式版](https://github.com/li-peifeng/Avdb-OTA/releases/latest)，标签为 `go-YYYYMMDD-HHMM`。程序与内置网页一起更新，无需挂载 Docker 套接字。
 
+**[Go 版 `20261223-1500`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20261223-1500)** 支持用 AVBASE 发现作品，并按优先级匹配本地资源和 JavDB 网页磁力。升级前请先备份。新版已移除 X1080X，启动时会清理该站资源和下载记录，保留已经下载的文件。[升级后检查站点与任务](https://github.com/li-peifeng/AVdb-Only/wiki/任务计划#x1080x-移除说明)
+
 ## 核心特色
 
-### 双站点采集引擎
+### 资源采集与订阅
 
-- 内置色花堂 / X1080X 采集任务。
-- 支持按游标智能增量与全量回填。
+- 色花堂支持按游标增量采集与全量回填。LTX、LTXJAV 可从 Telegram 会话或资源包导入。
+- 在「设置 → 规则 → 订阅」选择 JavDB 或 [AVBASE](https://github.com/li-peifeng/AVdb-Only/wiki/订阅规则#使用-avbase-发现作品)。使用 AVBASE 时，先在网络设置中配置 Trawl。
 - 支持版块过滤、并发控制、异常重试与采集后资源库导出。
 - 同帖多条资源链接可一次复制或下载，资源包中的 Telegram 原图会按需加载。
 
@@ -84,7 +86,7 @@ docker compose up -d avdb
 
 Emby 插件 Magic Tools `2026.12.23.237` 将刮削菜单和联动设置统一改名为 Yori。升级后原有设置会保留。多选视频后，在「更多」中点击「使用 Yori 刮削」即可批量提交。[插件下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) · [Yori 刮削联动](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#yori-刮削联动) · [STRM 截图和预览图](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#strm-截图和预览图)
 
-详细配置、部署和维护文档均在 Wiki：
+如需沿用 Yori 中的演员显示名，请在 Avdb 创建独立访问令牌，再从 Yori 的自定义映射表选择「导出到 AVDB」。[演员映射同步](https://github.com/li-peifeng/AVdb-Only/wiki/演员管理#yori-自定义演员映射) · [Yori 联动配置](https://github.com/li-peifeng/Yori/wiki/Emby与Magic-Tools联动刮削)
 
 | 文档 | 内容 |
 | --- | --- |
