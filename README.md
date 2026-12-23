@@ -82,7 +82,7 @@ docker compose up -d avdb
 
 ## 文档与指南
 
-Emby 插件 Magic Tools `2026.12.12.236` 修复 Emby Web 打开影片较多的标签时页面可能长时间卡住的问题。插件支持在 Emby Web 多选视频后批量发送到 NGi 刮削。[插件下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) · [NGi 刮削联动](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#ngi-刮削联动) · [STRM 截图和预览图](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#strm-截图和预览图)
+Emby 插件 Magic Tools `2026.12.23.237` 将刮削菜单和联动设置统一改名为 Yori。升级后原有设置会保留。多选视频后，在「更多」中点击「使用 Yori 刮削」即可批量提交。[插件下载](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) · [Yori 刮削联动](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#yori-刮削联动) · [STRM 截图和预览图](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件#strm-截图和预览图)
 
 详细配置、部署和维护文档均在 Wiki：
 

@@ -1,10 +1,10 @@
 {
   "PluginId": "28abc939-6af7-44d1-99d3-7bc5e2d52610",
-  "Version": "2026.12.12.236",
+  "Version": "2026.12.23.237",
   "FileName": "Avdb.MagicTools.Plugin.dll",
   "DownloadUrl": "https://raw.githubusercontent.com/li-peifeng/AVdb-Only/refs/heads/main/Avdb-Magic-Tools/Avdb.MagicTools.Plugin.dll",
-  "Sha256": "95d2810d1e9034e740078a7486f719c3c5d7ed039bdc84a41bd93215f2909540",
+  "Sha256": "7457e8dbcc8f7736a6ce75f7a1a2c68949319b94e4d345117c58d7c0506ccef0",
   "MinimumEmbyVersion": "4.8.11.0",
-  "ReleaseNotes": "修复 Emby Web 打开影片较多的标签时页面可能长时间卡住的问题。",
-  "PublishedAt": "2026-12-12T16:21:57Z"
+  "ReleaseNotes": "Emby Web 刮削菜单和插件联动设置统一改名为 Yori。升级后沿用原有地址、密钥和路径映射，已有 STRM 和 NFO 无需重新生成。",
+  "PublishedAt": "2026-12-23T14:08:45Z"
 }
