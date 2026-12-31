@@ -11,6 +11,14 @@ Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站
 
 **[Docker Hub 的 `leolitaly/avdb:latest`](https://hub.docker.com/r/leolitaly/avdb/tags) 已切换为 Go 正式版**，支持 Linux AMD64 和 ARM64，内置网页和程序启动器。正在使用 Python 版的用户请先阅读[迁移步骤](#从-python-版迁移)，再重建容器。
 
+## 近期更新
+
+[Avdb Go `20261231-1350`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20261231-1350) 要求 Docker 镜像至少为 `20261231-0000`。 [升级步骤](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#已使用-go-版) · [完整更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/更新日志)
+
+- **资源取链**　在「LTX破解」按[已取链或未取链](https://github.com/li-peifeng/AVdb-Only/wiki/资源库#按需提取链接)筛选。Jasna 私聊已经收到链接时，先[补查回复](https://github.com/li-peifeng/AVdb-Only/wiki/TG监控#补查回复或补取历史链接)。补取历史链接会发出新请求，可能扣费。
+- **资源迁移**　手动导入只接受[授权保护的 V2 `.avdb` 资源包](https://github.com/li-peifeng/AVdb-Only/wiki/设置-数据库#导入资源库数据)。请从原实例重新导出，设置备份仍用加密 ZIP。
+- **订阅与网络**　[订阅命中后自动取链](https://github.com/li-peifeng/AVdb-Only/wiki/订阅规则#订阅命中后自动取链)默认关闭。AVBASE 可选 Trawl 或 FlareSolverr，[R18 全量更新](https://github.com/li-peifeng/AVdb-Only/wiki/设置-网络#r18-更新使用代理)可单独开启代理。
+
 ## 新安装
 
 将 [docker-compose.yml](docker-compose.yml) 保存到独立目录，在该目录执行以下命令。
@@ -28,14 +36,14 @@ docker compose up -d avdb
 
 1. **先停旧服务，保留原容器。** 备份数据库、完整数据目录和密钥，保留 `app.env`、`.credential.key` 或原来的 `AVDB_CREDENTIAL_KEY`。旧示例中的 `sqlite:///./data/avdb.db` 是相对路径。请确认备份中有实际使用的数据库。若数据库在容器可写层，须先导出主库和配套日志，再删除或重建容器。
 2. 将备份恢复到独立目录，完整挂载到可写、可执行的 `/data`。SQLite 使用 `sqlite:////data/avdb.db`，建议额外预留约两倍原库大小的空间。**PostgreSQL 请先恢复到独立库**，在副本的 `app.env` 中将 `DATABASE_URL` 指向该库。向导会直接升级所连的库。核对 Compose 与容器环境变量，避免覆盖副本配置。
-3. 保留原端口、媒体挂载和时区，镜像改为 `leolitaly/avdb:latest`。正式版默认开启后台调度，建议先在副本的 `app.env` 写入 `AVDB_SCHEDULER_ENABLED=0`。执行 `docker compose pull avdb` 和 `docker compose up -d --no-deps avdb`，只重建 Avdb 服务。
-4. 用 `docker compose logs avdb` 查看本次启动的「Avdb Go 迁移确认码」，打开网页按向导操作。迁移完成后用原账号登录，核对资源、下载记录、订阅和任务，再恢复调度并重启。SQLite 迁移后使用 `/data/avdb-go/avdb.db`，以后请继续备份完整的 `/data`，包括原库、迁移记录和密钥。
+3. 保留原端口、媒体挂载和时区，镜像改为 `leolitaly/avdb:latest`。服务就绪后后台调度始终运行，`AVDB_SCHEDULER_ENABLED=0` 和 `AVDB_RECOVER_TASKS=0` 已失效。迁移前请关闭不需要的采集、订阅下载和发布任务，试运行副本时隔离外部服务和正式媒体目录。执行 `docker compose pull avdb` 和 `docker compose up -d --no-deps avdb`，只重建 Avdb 服务。
+4. 用 `docker compose logs avdb` 查看本次启动的「Avdb Go 迁移确认码」，打开网页按向导操作。迁移完成后用原账号登录，核对资源、下载记录、订阅和任务，再按需开启各项任务。SQLite 迁移后使用 `/data/avdb-go/avdb.db`，以后请继续备份完整的 `/data`，包括原库、迁移记录和密钥。
 
 **回退到 Python 版**时，先停止 Go 服务并另存新数据，再用 `leolitaly/avdb:20261217-0921` 和迁移前的备份恢复旧实例。Go 版新增的数据不会自动同步回旧库。请勿同时运行两个实例操作同一数据库或账号会话。
 
 ## 后续更新
 
-**已使用旧版 Go 镜像的用户请先更新镜像。** 早于 `20261220-2039` 的 Go 版只检查预发布，无法在应用内收到这次正式版。请先备份，直接拉取 `leolitaly/avdb:latest`，沿用原数据卷和数据库连接[重建一次容器](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#用-docker-更新-go-镜像)。Python 版请先完整备份并[用副本迁移](#从-python-版迁移)，无法通过应用内更新切换到 Go。
+**先看镜像版本，再看程序版本。** [Avdb Go `20261231-1350`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20261231-1350) 要求 Docker 镜像至少为 `20261231-0000`。如果镜像更旧、无法识别，或检查更新时提示「Go 升级清单含未知或重复字段」，请备份数据库和整个数据目录，沿用原挂载和数据库连接[拉取镜像并重建容器](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#用-docker-更新-go-镜像)。 Python 版请先[用副本迁移](#从-python-版迁移)。
 
 此后，在「关于程序 → 系统更新」可安装 [GitHub Latest 的 Go 正式版](https://github.com/li-peifeng/Avdb-OTA/releases/latest)，标签为 `go-YYYYMMDD-HHMM`。程序与内置网页一起更新，无需挂载 Docker 套接字。
 
@@ -46,7 +54,7 @@ docker compose up -d avdb
 ### 资源采集与订阅
 
 - 色花堂支持按游标增量采集与全量回填。LTX、LTXJAV 可从 Telegram 会话或资源包导入。
-- 在「设置 → 规则 → 订阅」选择 JavDB 或 [AVBASE](https://github.com/li-peifeng/AVdb-Only/wiki/订阅规则#使用-avbase-发现作品)。使用 AVBASE 时，先在网络设置中配置 Trawl。
+- 在「设置 → 规则 → 订阅」选择 JavDB 或 [AVBASE](https://github.com/li-peifeng/AVdb-Only/wiki/订阅规则#使用-avbase-发现作品)。使用 AVBASE 时，在网络设置中选择 Trawl 或 FlareSolverr 并保存对应地址。
 - 支持版块过滤、并发控制、异常重试与采集后资源库导出。
 - 同帖多条资源链接可一次复制或下载，资源包中的 Telegram 原图会按需加载。
 
