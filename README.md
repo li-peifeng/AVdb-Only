@@ -13,8 +13,11 @@ Avdb 是面向个人影视资源管理的全流程自动化系统，覆盖「站
 
 ## 近期更新
 
-[Avdb Go `20261231-1350`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20261231-1350) 要求 Docker 镜像至少为 `20261231-0000`。 [升级步骤](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#已使用-go-版) · [完整更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/更新日志)
+[Avdb Go `20270101-1846`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20270101-1846) 要求 Docker 镜像至少为 `20270101-0000`。[升级步骤](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#已使用-go-版) · [完整更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/更新日志)
 
+- **访问令牌取链**　用 [`include_pending=true` 查找待取链原帖](https://github.com/li-peifeng/AVdb-Only/wiki/API接口#按番号查询资源)，确认可能扣费后提交一次取链。用 `post_tid` 查询进度，再用返回的文件 ID [单独或批量下载](https://github.com/li-peifeng/AVdb-Only/wiki/API接口#手动下载与批量进度)。
+- **Jasna 分集**　[资源页显示整帖合计](https://github.com/li-peifeng/AVdb-Only/wiki/TG监控#jasna-原帖大小与分集)，[订阅逐个核对文件大小](https://github.com/li-peifeng/AVdb-Only/wiki/订阅规则#jasna-分集大小与文件数)。查看已公布的大小不会消耗取链额度。
+- **演员订阅**　在「订阅管理 → 默认规则」设置[演员类别过滤](https://github.com/li-peifeng/AVdb-Only/wiki/设置-规则#演员类别过滤与同步)。新建订阅自动带入，是否覆盖已有演员可单独选择。
 - **资源取链**　在「LTX破解」按[已取链或未取链](https://github.com/li-peifeng/AVdb-Only/wiki/资源库#按需提取链接)筛选。Jasna 私聊已经收到链接时，先[补查回复](https://github.com/li-peifeng/AVdb-Only/wiki/TG监控#补查回复或补取历史链接)。补取历史链接会发出新请求，可能扣费。
 - **资源迁移**　手动导入只接受[授权保护的 V2 `.avdb` 资源包](https://github.com/li-peifeng/AVdb-Only/wiki/设置-数据库#导入资源库数据)。请从原实例重新导出，设置备份仍用加密 ZIP。
 - **订阅与网络**　[订阅命中后自动取链](https://github.com/li-peifeng/AVdb-Only/wiki/订阅规则#订阅命中后自动取链)默认关闭。AVBASE 可选 Trawl 或 FlareSolverr，[R18 全量更新](https://github.com/li-peifeng/AVdb-Only/wiki/设置-网络#r18-更新使用代理)可单独开启代理。
@@ -43,7 +46,7 @@ docker compose up -d avdb
 
 ## 后续更新
 
-**先看镜像版本，再看程序版本。** [Avdb Go `20261231-1350`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20261231-1350) 要求 Docker 镜像至少为 `20261231-0000`。如果镜像更旧、无法识别，或检查更新时提示「Go 升级清单含未知或重复字段」，请备份数据库和整个数据目录，沿用原挂载和数据库连接[拉取镜像并重建容器](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#用-docker-更新-go-镜像)。 Python 版请先[用副本迁移](#从-python-版迁移)。
+**先看镜像版本，再看程序版本。** [Avdb Go `20270101-1846`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/go-20270101-1846) 要求 Docker 镜像至少为 `20270101-0000`。如果镜像更旧、无法识别，或检查更新时提示「Go 升级清单含未知或重复字段」，请备份数据库和整个数据目录，沿用原挂载和数据库连接[拉取镜像并重建容器](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新#用-docker-更新-go-镜像)。Python 版请先[用副本迁移](#从-python-版迁移)。
 
 此后，在「关于程序 → 系统更新」可安装 [GitHub Latest 的 Go 正式版](https://github.com/li-peifeng/Avdb-OTA/releases/latest)，标签为 `go-YYYYMMDD-HHMM`。程序与内置网页一起更新，无需挂载 Docker 套接字。
 
@@ -68,6 +71,21 @@ docker compose up -d avdb
 
 - 支持 qBittorrent、Transmission、迅雷、CloudNAS / CloudDrive 与 115。
 - 下载器配置可即时更新，无需重启整套服务。
+
+### 通过访问令牌查询、取链和下载
+
+在「访问令牌」创建独立令牌。将 `AVDB_BASE_URL` 设为服务地址（末尾不加 `/`），`AVDB_API_TOKEN` 设为令牌，替换示例番号后可先只读查询。
+
+~~~bash
+curl -sSG "$AVDB_BASE_URL/api/v1/articles/torrents" \
+  -H "X-API-Key: $AVDB_API_TOKEN" \
+  --data-urlencode 'num=TEST-123' \
+  --data-urlencode 'include_pending=true'
+~~~
+
+- 已有链接时，用文件 `id` 或 `download_url` [直接提交下载](https://github.com/li-peifeng/AVdb-Only/wiki/API接口#手动下载与批量进度)。三个手动下载接口均支持 `manual`，原有 `manul` 继续可用。
+- `link_status=pending` 时，核对原帖及额度后再[提交取链](https://github.com/li-peifeng/AVdb-Only/wiki/API接口#按原帖取链)。取链成功只更新资源库。用原帖 `id` 单独查询 `GET /api/v1/articles/torrents?post_tid=原帖ID`，从 `ready` 结果中选择所需的文件 ID。
+- 已排队时只查进度。失败、超时或返回空列表时，先核对 TG 取链记录与余额，避免重复扣费。
 
 ### Emby 深度联动与演员管理
 
@@ -100,6 +118,8 @@ Emby 插件 Magic Tools `2026.12.23.237` 将刮削菜单和联动设置统一改
 | --- | --- |
 | [Avdb 使用指南](https://github.com/li-peifeng/AVdb-Only/wiki) | 全部页面、功能说明与使用路径。 |
 | [安装与部署指南](https://github.com/li-peifeng/AVdb-Only/wiki/安装与部署) | Docker Compose、容器作用、端口、数据卷与部署检查。 |
+| [访问令牌](https://github.com/li-peifeng/AVdb-Only/wiki/访问令牌) | 创建令牌、查看开放范围和请求示例。 |
+| [Go 版联动接口](https://github.com/li-peifeng/AVdb-Only/wiki/API接口#go-版联动接口) | 查询资源、确认取链、手动下载、查询批量进度及排错。 |
 | [更新日志](https://github.com/li-peifeng/AVdb-Only/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97) | 版本更新历史。 |
 
 **AVDB by LeoLi** · [Telegram：@avdb_chat](https://t.me/avdb_chat) ☕️ [爱发电](https://ifdian.net/a/leoavdb)
